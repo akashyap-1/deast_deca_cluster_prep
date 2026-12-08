@@ -22,6 +22,8 @@ export interface MockAnswer {
   choice: Letter | null;
   flagged: boolean;
   ms: number;
+  /** Options crossed out during the exam (optional: older saved mocks lack it). */
+  eliminated?: Letter[];
 }
 
 export interface MockResult {
