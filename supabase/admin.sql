@@ -1,4 +1,4 @@
--- East DECA Prep: admin stats page (#/admin).
+-- DASD DECA Prep: admin stats page (#/admin).
 -- Run in Supabase AFTER blacklist.sql: SQL Editor -> New query -> paste -> Run. Safe to re-run.
 --
 -- Admins can read every user's stats through the two functions below. Nobody else can: the

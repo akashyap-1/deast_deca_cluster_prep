@@ -38,7 +38,7 @@ Before the chapter starts using the app, sign up with one real `@student.dasd.or
 arrives. District filters sometimes quarantine mail from new senders; if it doesn't show up, ask the district IT
 team to allow your sender address.
 
-Optional: under **Authentication → Emails → Templates**, edit "Confirm signup" so it mentions East DECA Prep.
+Optional: under **Authentication → Emails → Templates**, edit "Confirm signup" so it mentions DASD DECA Prep.
 
 ## 4. GitHub Pages
 

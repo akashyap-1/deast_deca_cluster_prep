@@ -25,7 +25,7 @@ interface Item {
 }
 
 function studySheet(items: Item[], clusterName: string, title: string): string {
-  const lines = [`East DECA Prep · ${clusterName} · ${title}`, `Saved ${new Date().toLocaleDateString()}`, ''];
+  const lines = [`DASD DECA Prep · ${clusterName} · ${title}`, `Saved ${new Date().toLocaleDateString()}`, ''];
   items.forEach((it, i) => {
     const q = it.q;
     lines.push(`${i + 1}. ${q.question}`);
@@ -35,7 +35,7 @@ function studySheet(items: Item[], clusterName: string, title: string): string {
     lines.push(`   ${q.piCode}${q.piDescription ? ` ${q.piDescription}` : ''} · ${q.instructionalArea} · ${examLabel(q.exam)} #${q.number}`);
     lines.push('');
   });
-  lines.push('by Advik Kashyap · Made for Downingtown East DECA');
+  lines.push('by Advik Kashyap · Made for Downingtown Area School District DECA');
   return lines.join('\n');
 }
 

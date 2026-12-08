@@ -1,6 +1,6 @@
-# East DECA Prep
+# DASD DECA Prep
 
-DECA cluster exam practice for **Downingtown East DECA**, built from official past exams. It covers seven
+DECA cluster exam practice for **Downingtown Area School District DECA**, built from official past exams. It covers seven
 clusters, each with its own question bank built from the PDFs in `exams/<cluster>/`:
 
 | Cluster | Folder | Unique questions |
@@ -29,7 +29,7 @@ clusters, each with its own question bank built from the PDFs in `exams/<cluster
 - **Dashboard**: accuracy, a weakness heatmap with PI drill-down, your weakest 5 PIs, and a mock score trend.
 - **Settings**: account, daily goal, timer, dark/light/system theme (dark by default), export/import, reset.
 
-Made by Advik Kashyap for Downingtown East DECA.
+Made by Advik Kashyap for Downingtown Area School District DECA.
 
 ## First-time Supabase setup
 

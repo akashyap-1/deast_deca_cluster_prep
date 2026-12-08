@@ -137,7 +137,7 @@ function Shell({ cluster, userId }: { cluster: string; userId: string }) {
     <div className="min-h-dvh lg:pl-64">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-brand-900 px-4 py-5 text-white lg:flex dark:bg-brand-950 dark:shadow-[1px_0_0_rgb(255_255_255/0.06)]">
-        <button onClick={() => navigate('/practice')} aria-label="East DECA Prep home" className="rounded-lg px-1 text-left">
+        <button onClick={() => navigate('/practice')} aria-label="DASD DECA Prep home" className="rounded-lg px-1 text-left">
           <Logo />
         </button>
         <ClusterSelect value={cluster} className="mt-6" />
@@ -166,7 +166,7 @@ function Shell({ cluster, userId }: { cluster: string; userId: string }) {
 
       {/* Mobile top bar */}
       <header className="mobile-chrome sticky top-0 z-20 flex h-[calc(52px+env(safe-area-inset-top))] items-center gap-3 bg-brand-900 px-4 pt-[env(safe-area-inset-top)] text-white lg:hidden dark:bg-brand-950">
-        <button onClick={() => navigate('/practice')} aria-label="East DECA Prep home" className="shrink-0">
+        <button onClick={() => navigate('/practice')} aria-label="DASD DECA Prep home" className="shrink-0">
           <LogoMark className="h-8 w-auto" />
         </button>
         <ClusterSelect value={cluster} className="min-w-0 flex-1" />

@@ -13,9 +13,9 @@ function Shell({ children }: { children: ReactNode }) {
         <div className="flex items-center gap-3 lg:block">
           <LogoMark className="h-14 w-auto shrink-0 lg:h-auto lg:w-56" />
           <div className="lg:mt-10">
-            <h1 className="text-xl font-bold tracking-tight lg:text-4xl">East DECA Prep</h1>
+            <h1 className="text-xl font-bold tracking-tight lg:text-4xl">DASD DECA Prep</h1>
             <p className="mt-0.5 max-w-sm text-sm leading-snug text-brand-100 lg:mt-3 lg:text-base lg:leading-normal">
-              Cluster exam practice built from real past DECA exams, for Downingtown East DECA members.
+              Cluster exam practice built from real past DECA exams, for Downingtown Area School District DECA members.
             </p>
           </div>
         </div>
@@ -118,7 +118,7 @@ export function LoginPage() {
         <div className="mt-4 rounded-xl border border-gold-400/60 bg-gold-50 px-4 py-3 text-sm text-slate-800 dark:border-gold-400/40 dark:bg-gold-400/10 dark:text-slate-200">
           <p className="font-semibold text-slate-900 dark:text-white">Not in your inbox? Check your spam folder.</p>
           <p className="mt-1">
-            It comes from <span className="font-semibold">East DECA Prep</span> and usually lands in spam the first time. Open it there and
+            It comes from <span className="font-semibold">DASD DECA Prep</span> and usually lands in spam the first time. Open it there and
             mark it <span className="font-semibold">Not spam</span> so future emails reach your inbox.
           </p>
         </div>
@@ -151,7 +151,7 @@ export function LoginPage() {
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
         {mode === 'forgot'
           ? 'Enter your school email and we’ll send you a link to choose a new password.'
-          : 'Only Downingtown Area School District accounts can use East DECA Prep.'}
+          : 'Only Downingtown Area School District accounts can use DASD DECA Prep.'}
       </p>
       <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
         <Field
