@@ -1,4 +1,4 @@
--- East DECA Prep: let specific non-district addresses (e.g. an admin's personal Gmail) use the app.
+-- DASD DECA Prep: let specific non-district addresses (e.g. an admin's personal Gmail) use the app.
 -- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to re-run.
 -- The list lives only in the database, never in the (public) site code.
 

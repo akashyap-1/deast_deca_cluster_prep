@@ -10,10 +10,15 @@ interface Props {
   /** When true, show which option is correct (practice feedback / review). */
   revealed: boolean;
   onSelect?: (l: Letter) => void;
+  /** Options the user has crossed out as wrong. */
+  eliminated?: readonly Letter[];
+  /** When given (and not revealed), each option gets a cross-out toggle. */
+  onEliminate?: (l: Letter) => void;
   header?: React.ReactNode;
 }
 
-export function QuestionView({ question, selected, revealed, onSelect, header }: Props) {
+export function QuestionView({ question, selected, revealed, onSelect, eliminated = [], onEliminate, header }: Props) {
+  const canEliminate = !!onEliminate && !revealed;
   return (
     <div>
       {header}
@@ -22,6 +27,7 @@ export function QuestionView({ question, selected, revealed, onSelect, header }:
         {LETTERS.map((L, i) => {
           const isSel = selected === L;
           const isCorrect = question.correct === L;
+          const isOut = !revealed && !isSel && eliminated.includes(L);
           let tone = 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-500 dark:hover:bg-slate-800';
           if (revealed && isCorrect)
             tone = 'border-emerald-500 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/50';
@@ -29,14 +35,24 @@ export function QuestionView({ question, selected, revealed, onSelect, header }:
             tone = 'border-rose-500 bg-rose-50 dark:border-rose-500 dark:bg-rose-950/50';
           else if (isSel) tone = 'border-brand-500 bg-brand-50 ring-1 ring-brand-500 dark:bg-slate-800';
           else if (revealed) tone = 'border-slate-200 bg-white opacity-70 dark:border-slate-800 dark:bg-slate-900';
+          else if (isOut)
+            tone = 'border-slate-200 bg-slate-50 opacity-55 hover:opacity-80 dark:border-slate-800 dark:bg-slate-900/60';
           return (
+            <div key={L} className="flex items-stretch gap-1.5">
             <button
-              key={L}
               type="button"
               role="radio"
               aria-checked={isSel}
               disabled={!onSelect}
               onClick={() => onSelect?.(L)}
+              onContextMenu={
+                canEliminate
+                  ? (e) => {
+                      e.preventDefault();
+                      onEliminate(L);
+                    }
+                  : undefined
+              }
               className={cx(
                 'flex w-full items-start gap-3 rounded-xl border-2 px-3 py-3 text-left transition disabled:cursor-default sm:px-4',
                 tone,
@@ -56,11 +72,39 @@ export function QuestionView({ question, selected, revealed, onSelect, header }:
               >
                 {L}
               </span>
-              <span className="pt-0.5 leading-snug">{question.options[L]}</span>
+              <span className={cx('pt-0.5 leading-snug', isOut && 'text-slate-500 line-through decoration-2 dark:text-slate-500')}>
+                {question.options[L]}
+              </span>
               <span className="ml-auto hidden pt-1 text-xs text-slate-400 sm:block" aria-hidden="true">
                 {i + 1}
               </span>
             </button>
+            {canEliminate && (
+              <button
+                type="button"
+                onClick={() => onEliminate(L)}
+                aria-pressed={isOut}
+                aria-label={isOut ? `Restore option ${L}` : `Cross out option ${L}`}
+                title={isOut ? `Restore ${L} (Shift+${L})` : `Cross out ${L} (Shift+${L})`}
+                className={cx(
+                  'grid w-10 shrink-0 place-items-center rounded-xl border-2 transition sm:w-9',
+                  isOut
+                    ? 'border-slate-300 bg-slate-200 text-slate-700 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200'
+                    : 'border-transparent text-slate-400 hover:border-slate-200 hover:bg-slate-100 hover:text-slate-600 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-300',
+                )}
+              >
+                {isOut ? (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M5 5l14 14M4 12h16" />
+                  </svg>
+                )}
+              </button>
+            )}
+            </div>
           );
         })}
       </div>

@@ -22,6 +22,8 @@ export interface MockAnswer {
   choice: Letter | null;
   flagged: boolean;
   ms: number;
+  /** Options crossed out during the exam (optional: older saved mocks lack it). */
+  eliminated?: Letter[];
 }
 
 export interface MockResult {
@@ -118,9 +120,9 @@ const LETTER_SET = new Set(['A', 'B', 'C', 'D']);
 
 /** Validates and normalizes unknown JSON into AppState. Throws with a readable message. */
 export function parseState(raw: unknown): AppState {
-  if (!raw || typeof raw !== 'object') throw new Error('Not an East DECA Prep progress file.');
+  if (!raw || typeof raw !== 'object') throw new Error('Not an DASD DECA Prep progress file.');
   const r = raw as Record<string, unknown>;
-  if (r.app !== 'kash2finance') throw new Error('Not an East DECA Prep progress file (missing "app" marker).');
+  if (r.app !== 'kash2finance') throw new Error('Not an DASD DECA Prep progress file (missing "app" marker).');
   if (r.version !== 1) throw new Error(`Unsupported progress file version: ${String(r.version)}`);
   const s = emptyState();
   if (!Array.isArray(r.attempts)) throw new Error('Progress file has no attempts list.');
@@ -171,7 +173,7 @@ export function createStore(kv: KV = defaultKV(), sink?: (op: Op) => void) {
     const raw = kv.getItem(STORAGE_KEY);
     if (raw) state = parseState(JSON.parse(raw));
   } catch (e) {
-    console.warn('East DECA Prep: could not read saved progress, starting fresh', e);
+    console.warn('DASD DECA Prep: could not read saved progress, starting fresh', e);
   }
   const listeners = new Set<() => void>();
 
@@ -181,7 +183,7 @@ export function createStore(kv: KV = defaultKV(), sink?: (op: Op) => void) {
       try {
         kv.setItem(cacheKey, JSON.stringify(state));
       } catch (e) {
-        console.warn('East DECA Prep: could not cache progress', e);
+        console.warn('DASD DECA Prep: could not cache progress', e);
       }
     }
     if (sinkFn) for (const op of ops) sinkFn(op);

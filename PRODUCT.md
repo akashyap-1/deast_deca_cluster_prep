@@ -8,14 +8,14 @@ web
 
 ## Users
 
-Downingtown East High School DECA chapter members (high school students) studying on their own for the
+Downingtown Area School District (Downingtown East and West) DECA members (high school students) studying on their own for the
 DECA cluster exam at District, State and ICDC competitions. They use phones and school Chromebooks, often
 in short sessions between classes or at home. Advisors with @dasd.org accounts can use the app the same
 way as students and get no extra privileges.
 
 ## Product Purpose
 
-East DECA Prep is cluster-exam practice built from official past DECA exams. Students drill questions,
+DASD DECA Prep is cluster-exam practice built from official past DECA exams. Students drill questions,
 take timed 100-question mock exams, and see where they are weak by instructional area and Performance
 Indicator. Success means a student walks into competition having seen the real question style and fixed
 their weakest areas.
@@ -47,10 +47,10 @@ It is private to Downingtown Area School District accounts.
 
 ## Brand Commitments
 
-- Name: **East DECA Prep** (formerly "kash2finance").
-- Logo: the Downingtown East cougar, `deast_logo.png` (blue and gold cougar head with a tan outline).
+- Name: **DASD DECA Prep** (formerly "kash2finance").
+- Logo: the Downingtown Area School District seal, `public/dasd.png` (blue district map with "DASD" in a gold ring).
 - Colors (set by the owner): white/grey primary, dark blue secondary, gold accents.
-- Footer credit is required on every screen: "by Advik Kashyap" and "Made for Downingtown East DECA".
+- Footer credit is required on every screen: "by Advik Kashyap" and "Made for Downingtown Area School District DECA".
 
 ## Evidence on Hand
 

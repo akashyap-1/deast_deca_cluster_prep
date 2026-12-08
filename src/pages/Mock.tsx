@@ -205,7 +205,21 @@ function Runner({ mock }: { mock: ActiveMock }) {
   }
 
   const choose = (l: Letter) =>
-    commit((answers) => ({ answers: answers.map((a, i) => (i === mock.current ? { ...a, choice: l } : a)) }));
+    commit((answers) => ({
+      answers: answers.map((a, i) =>
+        i === mock.current ? { ...a, choice: l, eliminated: a.eliminated?.filter((x) => x !== l) } : a,
+      ),
+    }));
+  /** Cross an option out (or restore it). Crossing out the chosen answer clears the choice. */
+  const toggleEliminate = (l: Letter) =>
+    commit((answers) => ({
+      answers: answers.map((a, i) => {
+        if (i !== mock.current) return a;
+        const out = a.eliminated ?? [];
+        if (out.includes(l)) return { ...a, eliminated: out.filter((x) => x !== l) };
+        return { ...a, eliminated: [...out, l], choice: a.choice === l ? null : a.choice };
+      }),
+    }));
   const toggleFlag = () =>
     commit((answers) => ({ answers: answers.map((a, i) => (i === mock.current ? { ...a, flagged: !a.flagged } : a)) }));
   const go = (i: number) => {
@@ -258,7 +272,10 @@ function Runner({ mock }: { mock: ActiveMock }) {
   useKeys((e) => {
     if (confirming || showGrid) return;
     const l = keyToLetter(e.key);
-    if (l) {
+    if (l && e.shiftKey && /^[a-d]$/i.test(e.key)) {
+      e.preventDefault();
+      toggleEliminate(l);
+    } else if (l) {
       e.preventDefault();
       choose(l);
     } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
@@ -346,6 +363,8 @@ function Runner({ mock }: { mock: ActiveMock }) {
           selected={cur.choice}
           revealed={false}
           onSelect={choose}
+          eliminated={cur.eliminated}
+          onEliminate={toggleEliminate}
           header={
             <div className="mb-3 flex items-center justify-between text-sm">
               <span className="font-bold">
@@ -380,7 +399,7 @@ function Runner({ mock }: { mock: ActiveMock }) {
             <Glyph name="prev" /> Prev
           </Button>
           <span className="text-xs text-slate-500">
-            <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>F</kbd> flag · <kbd>S</kbd> save
+            <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Shift</kbd>+<kbd>A</kbd>–<kbd>D</kbd> cross out · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>F</kbd> flag · <kbd>S</kbd> save
           </span>
           <Button
             variant="secondary"

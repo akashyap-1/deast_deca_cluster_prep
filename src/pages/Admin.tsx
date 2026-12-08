@@ -124,7 +124,7 @@ function UserList() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `east-deca-prep-users-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `dasd-deca-prep-users-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

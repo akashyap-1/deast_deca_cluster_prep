@@ -45,6 +45,9 @@ export function PracticePage({ params }: { params: URLSearchParams }) {
   const [current, setCurrent] = useState<Question | null>(null);
   const [why, setWhy] = useState<SmartPick | null>(null);
   const [selected, setSelected] = useState<Letter | null>(null);
+  const [eliminated, setEliminated] = useState<Letter[]>([]);
+  const toggleEliminate = (l: Letter) =>
+    setEliminated((out) => (out.includes(l) ? out.filter((x) => x !== l) : [...out, l]));
   const shownAt = useRef(Date.now());
   const [sessionStart] = useState(() => Date.now());
   const [tally, setTally] = useState({ answered: 0, correct: 0 });
@@ -77,6 +80,7 @@ export function PracticePage({ params }: { params: URLSearchParams }) {
     if (current && isPhone()) window.scrollTo({ top: 0 });
     setCurrent(q);
     setSelected(null);
+    setEliminated([]);
     setAnsweredAt(null);
     shownAt.current = Date.now();
   }
@@ -107,7 +111,10 @@ export function PracticePage({ params }: { params: URLSearchParams }) {
   useKeys((e) => {
     if (!current) return;
     const l = keyToLetter(e.key);
-    if (l && !selected) {
+    if (l && !selected && e.shiftKey && /^[a-d]$/i.test(e.key)) {
+      e.preventDefault();
+      toggleEliminate(l);
+    } else if (l && !selected) {
       e.preventDefault();
       answer(l);
     } else if (e.key === 'Enter' && selected) {
@@ -177,6 +184,8 @@ export function PracticePage({ params }: { params: URLSearchParams }) {
             selected={selected}
             revealed={selected != null}
             onSelect={answer}
+            eliminated={eliminated}
+            onEliminate={toggleEliminate}
             header={
               <div className="mb-3 flex items-start justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                 <div className="flex flex-wrap gap-x-2 gap-y-1">
@@ -225,7 +234,7 @@ export function PracticePage({ params }: { params: URLSearchParams }) {
           )}
           {!selected && (
             <p className="mt-4 hidden text-xs text-slate-500 sm:block">
-              Answer with <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd>
+              Answer with <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> · <kbd>Shift</kbd>+<kbd>A</kbd>–<kbd>D</kbd> or right-click to cross out
             </p>
           )}
         </Card>

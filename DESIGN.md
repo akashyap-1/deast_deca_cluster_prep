@@ -1,6 +1,6 @@
 ---
-name: East DECA Prep
-description: Cluster-exam practice for Downingtown East DECA, in the chapter's navy and cougar gold.
+name: DASD DECA Prep
+description: Cluster-exam practice for Downingtown Area School District DECA, in the chapter's navy and cougar gold.
 colors:
   sidebar-navy: "#12285c"
   sidebar-navy-night: "#0b1a3d"
@@ -156,7 +156,7 @@ components:
     height: "8px"
 ---
 
-# Design System: East DECA Prep
+# Design System: DASD DECA Prep
 
 ## Overview
 
@@ -171,7 +171,7 @@ Dark is the default theme. Its ground is a night-blue near-black, cards one step
 - Flat surfaces with 1px hairline borders; depth from tonal steps, not shadows.
 - Inter throughout, tabular figures on every number.
 - A fixed session bar on testing screens keeps time, accuracy and question source always in view.
-- Required footer credit, "by Advik Kashyap / Made for Downingtown East DECA", on every signed-in and sign-in surface.
+- Required footer credit, "by Advik Kashyap / Made for Downingtown Area School District DECA", on every signed-in and sign-in surface.
 
 ## Colors
 
@@ -310,7 +310,7 @@ A 6px-rounded tile at least 80px tall: area name, a tabular percentage, and atte
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the navy shell (sidebar-navy, sidebar-navy-night in dark) on every signed-in and sign-in surface, with the cougar mark and the credit "by Advik Kashyap / Made for Downingtown East DECA" in the shell footer (or under the content on phones).
+- **Do** keep the navy shell (sidebar-navy, sidebar-navy-night in dark) on every signed-in and sign-in surface, with the cougar mark and the credit "by Advik Kashyap / Made for Downingtown Area School District DECA" in the shell footer (or under the content on phones).
 - **Do** give each view exactly one gold primary button; use secondary or ghost for everything else.
 - **Do** use the single link treatment (link navy / link soft blue, semibold, underline on hover) for every inline link.
 - **Do** set every compared number in tabular figures.

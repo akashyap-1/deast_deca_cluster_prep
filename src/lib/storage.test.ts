@@ -29,7 +29,7 @@ describe('storage', () => {
   it('rejects files that are not progress exports', () => {
     const s = createStore(memoryKV());
     expect(() => s.importJSON('nope')).toThrow(/not valid JSON/);
-    expect(() => s.importJSON('{"foo":1}')).toThrow(/Not an East DECA Prep/);
+    expect(() => s.importJSON('{"foo":1}')).toThrow(/Not an DASD DECA Prep/);
     expect(() => s.importJSON('{"app":"kash2finance","version":9,"attempts":[]}')).toThrow(/version/);
   });
 

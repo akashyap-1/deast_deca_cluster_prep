@@ -1,4 +1,4 @@
--- East DECA Prep: block specific addresses, even district ones.
+-- DASD DECA Prep: block specific addresses, even district ones.
 -- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to re-run.
 -- Self-contained: it also creates the allowlist table if allowlist.sql was never run.
 

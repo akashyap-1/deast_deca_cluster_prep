@@ -216,7 +216,7 @@ async function drain(): Promise<boolean> {
           backoff = Math.min(backoff * 2, 60_000);
           return false;
         }
-        console.error('East DECA Prep: the server refused a change, skipping it', job, err);
+        console.error('DASD DECA Prep: the server refused a change, skipping it', job, err);
       }
       queue.shift();
       persistQueue();
