@@ -187,8 +187,33 @@ export interface DedupeResult {
   conflicts: string[];
 }
 
+export interface DedupeOptions {
+  /**
+   * Question ids already published. Students' saved answers and bookmarks point at these ids, so when
+   * an older exam containing the same question is added, the merged record keeps its published id.
+   */
+  keepIds?: ReadonlySet<string>;
+  /** Reviewed near-duplicates (reworded copies of one question): dropped slot id -> kept slot id. */
+  sameAs?: Record<string, string>;
+}
+
 /** Collapses identical questions (same stem + same option set) into one record. */
-export function dedupe(perExam: { meta: ExamMeta; questions: Question[] }[]): DedupeResult {
+export function dedupe(
+  perExam: { meta: ExamMeta; questions: Question[] }[],
+  { keepIds = new Set(), sameAs = {} }: DedupeOptions = {},
+): DedupeResult {
+  const all = perExam.flatMap((e) => e.questions);
+  const bySlot = new Map(all.map((q) => [q.id, q]));
+  const aliases = new Map<string, string>();
+  for (const [drop, keep] of Object.entries(sameAs)) {
+    const from = bySlot.get(drop);
+    const to = bySlot.get(keep);
+    if (!from || !to) throw new Error(`same-questions: unknown question ${from ? keep : drop}`);
+    aliases.set(dedupeKey(from), dedupeKey(to));
+  }
+  const keyOf = (q: Question) => aliases.get(dedupeKey(q)) ?? dedupeKey(q);
+  const published = new Map<string, Question>();
+  for (const q of all) if (!q.needsReview && keepIds.has(q.id) && !published.has(keyOf(q))) published.set(keyOf(q), q);
   const byKey = new Map<string, Question>();
   const out: Question[] = [];
   const examOrder = new Map<string, (string | null)[]>();
@@ -197,19 +222,27 @@ export function dedupe(perExam: { meta: ExamMeta; questions: Question[] }[]): De
   for (const { meta, questions } of perExam) {
     const order: (string | null)[] = Array(100).fill(null);
     for (const q of questions) {
-      const key = dedupeKey(q);
-      const existing = byKey.get(key);
-      if (existing && !q.needsReview && !existing.needsReview) {
+      const key = keyOf(q);
+      const existing = q.needsReview ? undefined : (byKey.get(key) ?? published.get(key));
+      if (existing && (existing !== q || byKey.has(key))) {
+        if (!byKey.has(key)) {
+          // First sighting is in an exam added after the question was published: keep the published record.
+          byKey.set(key, existing);
+          existing.appearances = [];
+          out.push(existing);
+        }
         existing.appearances.push({ exam: q.exam, number: q.number });
+        order[q.number - 1] = existing.id;
+        if (existing === q) continue;
         duplicates.push({ kept: existing.id, dropped: q.id });
-        if (normalize(existing.options[existing.correct]) !== normalize(q.options[q.correct]))
+        const reviewed = dedupeKey(existing) !== dedupeKey(q);
+        if (!reviewed && normalize(existing.options[existing.correct]) !== normalize(q.options[q.correct]))
           conflicts.push(
             `${existing.id} vs ${q.id}: same question, different correct answers ("${existing.options[existing.correct]}" vs "${q.options[q.correct]}")`,
           );
         // Prefer the printed PI description where the first copy had none.
         if (!existing.piDescription && q.piDescription) existing.piDescription = q.piDescription;
         if (existing.piCode !== q.piCode) existing.reviewNotes.push(`also tagged ${q.piCode} in ${q.exam}`);
-        order[q.number - 1] = existing.id;
         continue;
       }
       if (!q.needsReview) byKey.set(key, q);

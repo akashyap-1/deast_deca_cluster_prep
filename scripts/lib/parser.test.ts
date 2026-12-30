@@ -358,6 +358,32 @@ describe('dedupe and PI descriptions', () => {
       { exam: 'u', number: 1 },
     ]);
   });
+  const twoExams = () => {
+    const uMeta = { ...meta, id: 'u' };
+    return [
+      { meta, questions: buildExamQuestions(parsePages(miniExam(), 3), meta, areas).questions },
+      { meta: uMeta, questions: buildExamQuestions(parsePages(miniExam(), 3), uMeta, areas).questions },
+    ];
+  };
+  it('keeps the published id when an earlier exam with the same question is added', () => {
+    const r = dedupe(twoExams(), { keepIds: new Set(['u-2']) });
+    expect(r.questions.map((q) => q.id)).toEqual(['t-1', 'u-2', 't-3']);
+    expect(r.examOrder.get('t')!.slice(0, 3)).toEqual(['t-1', 'u-2', 't-3']);
+    expect(r.examOrder.get('u')!.slice(0, 3)).toEqual(['t-1', 'u-2', 't-3']);
+    expect(r.questions[1].appearances).toEqual([
+      { exam: 't', number: 2 },
+      { exam: 'u', number: 2 },
+    ]);
+  });
+  it('merges reviewed near-duplicates and rejects unknown ids', () => {
+    const exams = twoExams();
+    exams[1].questions[0].question += ' (reworded)';
+    expect(dedupe(twoExams().map((e, i) => (i ? exams[1] : e))).questions).toHaveLength(4);
+    const r = dedupe(exams, { sameAs: { 'u-1': 't-1' } });
+    expect(r.questions.map((q) => q.id)).toEqual(['t-1', 't-2', 't-3']);
+    expect(r.examOrder.get('u')![0]).toBe('t-1');
+    expect(() => dedupe(twoExams(), { sameAs: { 'u-99': 't-1' } })).toThrow(/u-99/);
+  });
   it('fills a missing PI description from another question with the same code', () => {
     const qs = buildExamQuestions(parsePages(miniExam(), 3), meta, areas).questions;
     qs[2].piCode = 'BL:070';

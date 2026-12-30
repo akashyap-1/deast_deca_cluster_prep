@@ -41,6 +41,15 @@ async function parseCluster(cluster: string) {
   const overrides: Record<string, MetaOverride> = fs.existsSync(manifestPath)
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
     : {};
+  // Reviewed near-duplicates, see README "Add a new exam PDF".
+  const samePath = path.join(examsDir, 'same-questions.json');
+  const sameAs: Record<string, string> = fs.existsSync(samePath) ? JSON.parse(fs.readFileSync(samePath, 'utf8')) : {};
+  const bankPath = path.join(root, 'data', 'clusters', `${cluster}.json`);
+  const keepIds = new Set<string>(
+    fs.existsSync(bankPath)
+      ? (JSON.parse(fs.readFileSync(bankPath, 'utf8')) as QuestionBank).questions.map((q) => q.id)
+      : [],
+  );
   const files = pdfsIn(examsDir);
   const seenHashes = new Map<string, string>();
   const skipped: { file: string; reason: string }[] = [];
@@ -86,7 +95,7 @@ async function parseCluster(cluster: string) {
   perExam.sort((a, b) => a.meta.year - b.meta.year || a.meta.id.localeCompare(b.meta.id));
   reports.sort((a, b) => a.meta.year - b.meta.year || a.meta.id.localeCompare(b.meta.id));
 
-  const { questions, examOrder, duplicates, conflicts } = dedupe(perExam);
+  const { questions, examOrder, duplicates, conflicts } = dedupe(perExam, { keepIds, sameAs });
   const filled = fillPiDescriptions(questions);
 
   const exams = perExam.map(({ meta }) => examInfo(meta, examOrder.get(meta.id)!));
@@ -109,7 +118,7 @@ async function parseCluster(cluster: string) {
     instructionalAreas,
   };
   fs.mkdirSync(path.join(root, 'data', 'clusters'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'data', 'clusters', `${cluster}.json`), JSON.stringify(bank, null, 1) + '\n');
+  fs.writeFileSync(bankPath, JSON.stringify(bank, null, 1) + '\n');
 
   // ---------------------------------------------------------------- report
   const usable = questions.filter((q) => !q.needsReview);
