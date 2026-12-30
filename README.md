@@ -5,7 +5,7 @@ clusters, each with its own question bank built from the PDFs in `exams/<cluster
 
 | Cluster | Folder | Unique questions |
 |---|---|---|
-| Finance | `finance` | 1,531 |
+| Finance | `finance` | 2,279 |
 | Marketing | `marketing` | 1,076 |
 | Business Management & Administration | `business-admin` | 1,038 |
 | Hospitality & Tourism | `hospitality` | 1,032 |
@@ -92,7 +92,11 @@ rationale, and `SOURCE: XX:NNN …` lines. The 2023+ PFL keys cite a National St
 (`SOURCE: Managing Credit Grade 8`), which is stored as the PI code. See `docs/exam-format.md` for
 the details and quirks.
 Byte-identical duplicate PDFs in a folder are skipped automatically. Questions that appear in several
-exams of the same cluster are merged.
+exams of the same cluster are merged. A question that is already published keeps its id when an older
+exam containing it is added, so saved answers and bookmarks still match.
+
+Reworded copies (a changed name, "s/he" vs "they") are not caught automatically. List them in
+`exams/<cluster>/same-questions.json` as `"<exam id>-<number to drop>": "<exam id>-<number to keep>"`.
 
 **Scanned (image-only) PDFs** have no text layer. The parser skips them and says so in the report.
 OCR such a file first (for example `ocrmypdf in.pdf out.pdf`), then put the OCR'd copy in `exams/<cluster>/`.
